@@ -21,8 +21,8 @@ The library is designed to process raster datasets while maintaining spatial met
 
 ## 2. Project Library Structure
 
-```text
-GeoWindow/
+```
+Geowindow-GP-Project/
 │
 ├── geowindow/
 │   ├── __init__.py

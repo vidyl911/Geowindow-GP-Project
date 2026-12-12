@@ -56,10 +56,10 @@ pip install -r requirements.txt
 ## 5. Configure Jupyter Kernel
 
 ```
-python -m ipykernel install --user --name geowindow --display-name "Python (GeoWindow)"
+python -m ipykernel install --user --name geowindow --display-name "Python (Geowindow)"
 ```
 
-In VS Code, open `notebooks/geowindow_demo.ipynb` and select **Python (GeoWindow)** as the kernel.
+In VS Code, open `notebooks/geowindow_demo.ipynb` and select **Python (Geowindow)** as the kernel.
 
 ## 6. Run Unit Tests
 
