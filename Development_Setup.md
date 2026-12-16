@@ -374,6 +374,28 @@ git merge origin/main
 
 Resolve any merge conflicts carefully, run the relevant unit tests, and push the updated development branch if necessary.
 
+### Windows PROJ Environment Configuration
+
+On some Windows systems, an existing `PROJ_LIB` environment variable configured by another application (such as PostgreSQL/PostGIS) may conflict with the PROJ resources bundled with Rasterio.
+
+If Rasterio reports PROJ database or CRS-related errors, open a VS Code PowerShell terminal and run:
+
+```powershell
+$env:PROJ_LIB = $null
+```
+
+This removes the conflicting variable for the current terminal session only. Then rerun the GeoWindow tests or application.
+
+Check the current value using:
+
+```powershell
+$env:PROJ_LIB
+```
+
+If the command returns an empty value, no `PROJ_LIB` override is active in that session.
+
+This configuration does not modify PostgreSQL, PostGIS, or the system-wide Windows environment variables.
+
 # 10. Final Collaboration Rules
 
 1. Work exclusively on your assigned development branch.
