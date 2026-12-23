@@ -1,10 +1,9 @@
 # GeoWindow
 ### A Reusable Python Library for Geospatial Raster Analysis
 
-> ## ⚠️ Tentative changes: not agreed yet
+> ## ⚠️ Tentative changes
 >
-> Evalyn proposes the changes below. **Viplove has not reviewed them, and any of them can still change or be undone.** In the text, each one is marked with ⚠️. Everything without that mark is as Viplove wrote it.
->
+> 
 > | Section | Before | Now (tentative) | Why |
 > |---|---|---|---|
 > | 1, 3, 5 | K-Means from Scikit-learn | Our own K-Means | To make an original contribution |
@@ -16,7 +15,7 @@
 > | 5 | Export did not describe blank pixels or existing files | Blank pixels are -1, and existing files are protected | To avoid confusion with cluster 0 and lost files |
 > | 10 | No section about AI | A note on how AI was used | To be open about it |
 >
-> Remove this box and the ⚠️ marks once both of us agree.
+> Remove this box and the ⚠️ marks eventually
 
 ## 1. Project Overview
 
