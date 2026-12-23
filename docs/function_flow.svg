@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1614" width="1180" height="1614" role="img" aria-label="The eight steps of GeoWindow: what each function does, needs and gives, with an example">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#111827}.t{font-size:17px;font-weight:600}.d{font-size:15px}.s{font-size:14px}.k{font-size:14px;font-weight:600}.f{font-size:12px;fill:#4b5563}.c{font-size:13px;fill:#374151}</style>
+<rect width="1180" height="1614" fill="#fff"/>
+<text x="30" y="36" style="font-size:22px;font-weight:600">GeoWindow: from a map to a map of groups</text>
+<rect x="30" y="54" width="16" height="16" fill="#dbeafe" stroke="#374151"/><text x="52" y="67" class="s">Viplove's functions</text><rect x="196" y="54" width="16" height="16" fill="#dcfce7" stroke="#374151"/><text x="218" y="67" class="s">Evalyn's functions</text>
+<text x="30" y="104" class="t">What each step does</text><text x="690" y="104" class="t">Example result (made-up numbers)</text>
+<rect x="30" y="118" width="610" height="128" rx="8" fill="#dbeafe" stroke="#374151"/>
+<circle cx="56" cy="144" r="15" fill="#374151"/><text x="56" y="149" style="fill:#fff;font-size:15px;font-weight:600" text-anchor="middle">1</text>
+<text x="82" y="149" class="t" text-anchor="start">read_raster</text>
+<text x="628" y="138" class="f" text-anchor="end">raster_io.py</text>
+<text x="82" y="174" class="d" text-anchor="start">Opens the map file.</text>
+<text x="82" y="199" class="k" text-anchor="start">Needs</text>
+<text x="138" y="199" class="s" text-anchor="start">path to the file</text>
+<text x="82" y="221" class="k" text-anchor="start">Gives</text>
+<text x="138" y="221" class="s" text-anchor="start">raster_array (the pixels), metadata (location, size, NoData code)</text>
+<rect x="690" y="118" width="460" height="128" rx="8" fill="#fff" stroke="#374151"/>
+<line x1="640" y1="182.0" x2="688" y2="182.0" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<text x="710" y="156" class="c" text-anchor="start">raster_array</text>
+<rect x="710" y="164" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="732.0" y="182" class="s" text-anchor="middle">5</text>
+<rect x="754" y="164" width="44" height="26" rx="0" fill="#d1d5db" stroke="#374151"/>
+<text x="776.0" y="182" class="s" text-anchor="middle">–</text>
+<rect x="710" y="190" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="732.0" y="208" class="s" text-anchor="middle">50</text>
+<rect x="754" y="190" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="776.0" y="208" class="s" text-anchor="middle">52</text>
+<text x="840" y="182" class="s" text-anchor="start">– means missing. In the file it is</text>
+<text x="840" y="202" class="s" text-anchor="start">stored as a code, such as -9999.</text>
+<line x1="335.0" y1="246" x2="335.0" y2="270" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="272" width="610" height="128" rx="8" fill="#dbeafe" stroke="#374151"/>
+<circle cx="56" cy="298" r="15" fill="#374151"/><text x="56" y="303" style="fill:#fff;font-size:15px;font-weight:600" text-anchor="middle">2</text>
+<text x="82" y="303" class="t" text-anchor="start">validate_raster</text>
+<text x="628" y="292" class="f" text-anchor="end">validation.py</text>
+<text x="82" y="328" class="d" text-anchor="start">Checks that the map is usable.</text>
+<text x="82" y="353" class="k" text-anchor="start">Needs</text>
+<text x="138" y="353" class="s" text-anchor="start">raster_array, metadata (step 1)</text>
+<text x="82" y="375" class="k" text-anchor="start">Gives</text>
+<text x="138" y="375" class="s" text-anchor="start">nothing if all is well, otherwise an error</text>
+<rect x="690" y="272" width="460" height="128" rx="8" fill="#fff" stroke="#374151"/>
+<line x1="640" y1="336.0" x2="688" y2="336.0" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<text x="710" y="322" class="s" text-anchor="start">No new data, only a check.</text>
+<text x="710" y="348" class="s" text-anchor="start">Known problem: it now also rejects good</text>
+<text x="710" y="368" class="s" text-anchor="start">files (NOTES.md, section 1B).</text>
+<line x1="335.0" y1="400" x2="335.0" y2="424" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="426" width="610" height="128" rx="8" fill="#dcfce7" stroke="#374151"/>
+<circle cx="56" cy="452" r="15" fill="#374151"/><text x="56" y="457" style="fill:#fff;font-size:15px;font-weight:600" text-anchor="middle">+</text>
+<text x="82" y="457" class="t" text-anchor="start">suggest_log, log_transform  (optional)</text>
+<text x="628" y="446" class="f" text-anchor="end">features.py</text>
+<text x="82" y="482" class="d" text-anchor="start">For very uneven maps: advises a logarithm, and applies it if you want.</text>
+<text x="82" y="507" class="k" text-anchor="start">Needs</text>
+<text x="138" y="507" class="s" text-anchor="start">raster_array, NoData code (step 1)</text>
+<text x="82" y="529" class="k" text-anchor="start">Gives</text>
+<text x="138" y="529" class="s" text-anchor="start">suggest_log: True or False.  log_transform: a new map</text>
+<rect x="690" y="426" width="460" height="128" rx="8" fill="#fff" stroke="#374151"/>
+<line x1="640" y1="490.0" x2="688" y2="490.0" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<text x="710" y="476" class="s" text-anchor="start">Our samples:  night lights True,  elevation False.</text>
+<text x="710" y="502" class="s" text-anchor="start">You decide. Without it, step 3 uses the original map.</text>
+<line x1="335.0" y1="554" x2="335.0" y2="578" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="580" width="610" height="128" rx="8" fill="#dbeafe" stroke="#374151"/>
+<circle cx="56" cy="606" r="15" fill="#374151"/><text x="56" y="611" style="fill:#fff;font-size:15px;font-weight:600" text-anchor="middle">3</text>
+<text x="82" y="611" class="t" text-anchor="start">focal_mean, focal_median, focal_std, local_relief</text>
+<text x="628" y="600" class="f" text-anchor="end">focal.py, relief.py</text>
+<text x="82" y="636" class="d" text-anchor="start">Describe the surroundings of every pixel, using a moving window.</text>
+<text x="82" y="661" class="k" text-anchor="start">Needs</text>
+<text x="138" y="661" class="s" text-anchor="start">raster_array, NoData code (step 1), window_size</text>
+<text x="82" y="683" class="k" text-anchor="start">Gives</text>
+<text x="138" y="683" class="s" text-anchor="start">one new map (layer) from each function</text>
+<rect x="690" y="580" width="460" height="128" rx="8" fill="#fff" stroke="#374151"/>
+<line x1="640" y1="644.0" x2="688" y2="644.0" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<text x="710" y="618" class="c" text-anchor="start">layer 1: mean</text>
+<rect x="710" y="626" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="732.0" y="644" class="s" text-anchor="middle">5</text>
+<rect x="754" y="626" width="44" height="26" rx="0" fill="#d1d5db" stroke="#374151"/>
+<text x="776.0" y="644" class="s" text-anchor="middle">–</text>
+<rect x="710" y="652" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="732.0" y="670" class="s" text-anchor="middle">50</text>
+<rect x="754" y="652" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="776.0" y="670" class="s" text-anchor="middle">52</text>
+<text x="860" y="618" class="c" text-anchor="start">layer 2: relief</text>
+<rect x="860" y="626" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="882.0" y="644" class="s" text-anchor="middle">1</text>
+<rect x="904" y="626" width="44" height="26" rx="0" fill="#d1d5db" stroke="#374151"/>
+<text x="926.0" y="644" class="s" text-anchor="middle">–</text>
+<rect x="860" y="652" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="882.0" y="670" class="s" text-anchor="middle">8</text>
+<rect x="904" y="652" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="926.0" y="670" class="s" text-anchor="middle">9</text>
+<line x1="335.0" y1="708" x2="335.0" y2="732" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="734" width="610" height="150" rx="8" fill="#dcfce7" stroke="#374151"/>
+<circle cx="56" cy="760" r="15" fill="#374151"/><text x="56" y="765" style="fill:#fff;font-size:15px;font-weight:600" text-anchor="middle">4</text>
+<text x="82" y="765" class="t" text-anchor="start">build_feature_matrix</text>
+<text x="628" y="754" class="f" text-anchor="end">features.py</text>
+<text x="82" y="790" class="d" text-anchor="start">Turns the maps into one table, and leaves out missing pixels.</text>
+<text x="82" y="815" class="k" text-anchor="start">Needs</text>
+<text x="138" y="815" class="s" text-anchor="start">the layers with their names (step 3), NoData code (step 1)</text>
+<text x="82" y="837" class="k" text-anchor="start">Gives</text>
+<text x="138" y="837" class="s" text-anchor="start">feature_matrix (the table), feature_names,</text>
+<text x="138" y="857" class="s" text-anchor="start">valid_mask (which pixels are in the table)</text>
+<rect x="690" y="734" width="460" height="150" rx="8" fill="#fff" stroke="#374151"/>
+<line x1="640" y1="809.0" x2="688" y2="809.0" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<text x="710" y="772" class="c" text-anchor="start">feature_matrix</text>
+<rect x="710" y="780" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="732.0" y="798" class="s" text-anchor="middle">5</text>
+<rect x="754" y="780" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="776.0" y="798" class="s" text-anchor="middle">1</text>
+<rect x="710" y="806" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="732.0" y="824" class="s" text-anchor="middle">50</text>
+<rect x="754" y="806" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="776.0" y="824" class="s" text-anchor="middle">8</text>
+<rect x="710" y="832" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="732.0" y="850" class="s" text-anchor="middle">52</text>
+<rect x="754" y="832" width="44" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="776.0" y="850" class="s" text-anchor="middle">9</text>
+<text x="860" y="772" class="c" text-anchor="start">valid_mask</text>
+<rect x="860" y="780" width="56" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="888.0" y="798" class="s" text-anchor="middle">True</text>
+<rect x="916" y="780" width="56" height="26" rx="0" fill="#d1d5db" stroke="#374151"/>
+<text x="944.0" y="798" class="s" text-anchor="middle">False</text>
+<rect x="860" y="806" width="56" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="888.0" y="824" class="s" text-anchor="middle">True</text>
+<rect x="916" y="806" width="56" height="26" rx="0" fill="#fff" stroke="#374151"/>
+<text x="944.0" y="824" class="s" text-anchor="middle">True</text>
+<text x="710" y="876" class="c" text-anchor="start">One row per pixel, one column per layer.</text>
+<line x1="335.0" y1="884" x2="335.0" y2="908" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="910" width="610" height="150" rx="8" fill="#dcfce7" stroke="#374151"/>
+<circle cx="56" cy="936" r="15" fill="#374151"/><text x="56" y="941" style="fill:#fff;font-size:15px;font-weight:600" text-anchor="middle">5</text>
+<text x="82" y="941" class="t" text-anchor="start">kmeans_for_each_k</text>
+<text x="628" y="930" class="f" text-anchor="end">diagnostics.py, clustering.py</text>
+<text x="82" y="966" class="d" text-anchor="start">Groups similar pixels. Runs kmeans once for every number of groups (K).</text>
+<text x="82" y="991" class="k" text-anchor="start">Needs</text>
+<text x="138" y="991" class="s" text-anchor="start">feature_matrix (step 4), the numbers of groups to try</text>
+<text x="82" y="1013" class="k" text-anchor="start">Gives</text>
+<text x="138" y="1013" class="s" text-anchor="start">for every K: labels (the group of each pixel), centres,</text>
+<text x="138" y="1033" class="s" text-anchor="start">inertia (the total error)</text>
+<rect x="690" y="910" width="460" height="150" rx="8" fill="#fff" stroke="#374151"/>
+<line x1="640" y1="985.0" x2="688" y2="985.0" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<text x="710" y="948" class="c" text-anchor="start">labels for K = 2</text>
+<rect x="710" y="956" width="44" height="26" rx="0" fill="#fde68a" stroke="#374151"/>
+<text x="732.0" y="974" class="s" text-anchor="middle">0</text>
+<rect x="710" y="982" width="44" height="26" rx="0" fill="#c4b5fd" stroke="#374151"/>
+<text x="732.0" y="1000" class="s" text-anchor="middle">1</text>
+<rect x="710" y="1008" width="44" height="26" rx="0" fill="#c4b5fd" stroke="#374151"/>
+<text x="732.0" y="1026" class="s" text-anchor="middle">1</text>
+<text x="840" y="974" class="s" text-anchor="start">Group 0: the dark, flat pixel.</text>
+<text x="840" y="1000" class="s" text-anchor="start">Group 1: the two bright pixels.</text>
+<line x1="335.0" y1="1060" x2="335.0" y2="1084" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="1086" width="610" height="128" rx="8" fill="#dcfce7" stroke="#374151"/>
+<circle cx="56" cy="1112" r="15" fill="#374151"/><text x="56" y="1117" style="fill:#fff;font-size:15px;font-weight:600" text-anchor="middle">6</text>
+<text x="82" y="1117" class="t" text-anchor="start">labels_to_raster</text>
+<text x="628" y="1106" class="f" text-anchor="end">export.py</text>
+<text x="82" y="1142" class="d" text-anchor="start">Puts the group numbers back in their places on the map.</text>
+<text x="82" y="1167" class="k" text-anchor="start">Needs</text>
+<text x="138" y="1167" class="s" text-anchor="start">labels (step 5), valid_mask (step 4)</text>
+<text x="82" y="1189" class="k" text-anchor="start">Gives</text>
+<text x="138" y="1189" class="s" text-anchor="start">label_raster (the map of groups, -1 = blank)</text>
+<rect x="690" y="1086" width="460" height="128" rx="8" fill="#fff" stroke="#374151"/>
+<line x1="640" y1="1150.0" x2="688" y2="1150.0" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<text x="710" y="1124" class="c" text-anchor="start">label_raster</text>
+<rect x="710" y="1132" width="44" height="26" rx="0" fill="#fde68a" stroke="#374151"/>
+<text x="732.0" y="1150" class="s" text-anchor="middle">0</text>
+<rect x="754" y="1132" width="44" height="26" rx="0" fill="#d1d5db" stroke="#374151"/>
+<text x="776.0" y="1150" class="s" text-anchor="middle">-1</text>
+<rect x="710" y="1158" width="44" height="26" rx="0" fill="#c4b5fd" stroke="#374151"/>
+<text x="732.0" y="1176" class="s" text-anchor="middle">1</text>
+<rect x="754" y="1158" width="44" height="26" rx="0" fill="#c4b5fd" stroke="#374151"/>
+<text x="776.0" y="1176" class="s" text-anchor="middle">1</text>
+<text x="840" y="1150" class="s" text-anchor="start">The missing pixel stays blank.</text>
+<line x1="335.0" y1="1214" x2="335.0" y2="1238" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="1240" width="1120" height="196" rx="8" fill="#f0fdf4" stroke="#374151"/>
+<circle cx="56" cy="1266" r="15" fill="#374151"/><text x="56" y="1271" style="fill:#fff;font-size:15px;font-weight:600" text-anchor="middle">7</text>
+<text x="82" y="1271" class="t" text-anchor="start">Three checks to choose the number of groups (K)</text>
+<text x="1138" y="1260" class="f" text-anchor="end">diagnostics.py</text>
+<rect x="46" y="1290" width="356" height="112" rx="8" fill="#dcfce7" stroke="#374151"/>
+<text x="58" y="1314" class="t" text-anchor="start">Elbow (no function)</text>
+<text x="58" y="1337" class="d" text-anchor="start">When do extra groups stop helping?</text>
+<text x="58" y="1363" class="k" text-anchor="start">Needs</text>
+<text x="114" y="1363" class="s" text-anchor="start">inertia of every K (step 5)</text>
+<text x="58" y="1386" class="k" text-anchor="start">Gives</text>
+<text x="114" y="1386" class="s" text-anchor="start">look for the bend</text>
+<rect x="412" y="1290" width="356" height="112" rx="8" fill="#dcfce7" stroke="#374151"/>
+<text x="424" y="1314" class="t" text-anchor="start">silhouette_score</text>
+<text x="424" y="1337" class="d" text-anchor="start">Do pixels fit their own group best?</text>
+<text x="424" y="1363" class="k" text-anchor="start">Needs</text>
+<text x="480" y="1363" class="s" text-anchor="start">feature_matrix, labels</text>
+<text x="424" y="1386" class="k" text-anchor="start">Gives</text>
+<text x="480" y="1386" class="s" text-anchor="start">-1 to 1, higher is better</text>
+<rect x="778" y="1290" width="356" height="112" rx="8" fill="#dcfce7" stroke="#374151"/>
+<text x="790" y="1314" class="t" text-anchor="start">map_score</text>
+<text x="790" y="1337" class="d" text-anchor="start">Clear regions, or confetti?</text>
+<text x="790" y="1363" class="k" text-anchor="start">Needs</text>
+<text x="846" y="1363" class="s" text-anchor="start">label_raster (step 6)</text>
+<text x="790" y="1386" class="k" text-anchor="start">Gives</text>
+<text x="846" y="1386" class="s" text-anchor="start">about 0 = random, near 1 = clean</text>
+<text x="590" y="1424" class="d" text-anchor="middle">You compare the three and choose K. The functions do not choose for you.</text>
+<line x1="335.0" y1="1436" x2="335.0" y2="1460" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="1462" width="610" height="128" rx="8" fill="#dcfce7" stroke="#374151"/>
+<circle cx="56" cy="1488" r="15" fill="#374151"/><text x="56" y="1493" style="fill:#fff;font-size:15px;font-weight:600" text-anchor="middle">8</text>
+<text x="82" y="1493" class="t" text-anchor="start">write_geotiff</text>
+<text x="628" y="1482" class="f" text-anchor="end">export.py</text>
+<text x="82" y="1518" class="d" text-anchor="start">Saves the chosen map, with its location on Earth.</text>
+<text x="82" y="1543" class="k" text-anchor="start">Needs</text>
+<text x="138" y="1543" class="s" text-anchor="start">label_raster for your K (step 6), metadata (step 1), path</text>
+<text x="82" y="1565" class="k" text-anchor="start">Gives</text>
+<text x="138" y="1565" class="s" text-anchor="start">a GeoTIFF file</text>
+<rect x="690" y="1462" width="460" height="128" rx="8" fill="#fff" stroke="#374151"/>
+<line x1="640" y1="1526.0" x2="688" y2="1526.0" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<text x="710" y="1520" class="t" text-anchor="start">map.tif</text>
+<text x="710" y="1544" class="s" text-anchor="start">Open it in QGIS: it lands in the right place.</text>
+</svg>
